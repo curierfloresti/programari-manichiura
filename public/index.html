@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b4436c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Programări">
+  <title>Programări Manichiură</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="alert" hidden></div>
+
+  <div class="app">
+    <header class="top">
+      <div class="top-text">
+        <p class="eyebrow">Programări manichiură</p>
+        <h1 id="todayLabel">—</h1>
+      </div>
+      <button id="bellBtn" class="bell" type="button" aria-label="Activează notificările" title="Activează notificările">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M12 2a2 2 0 0 0-2 2v.6C7.7 5.4 6.5 7.5 6.5 10v4.2l-1.7 2.6A1 1 0 0 0 5.6 18h12.8a1 1 0 0 0 .8-1.2L17.5 14.2V10c0-2.5-1.2-4.6-3.5-5.4V4a2 2 0 0 0-2-2Zm0 20a3 3 0 0 0 2.8-2H9.2A3 3 0 0 0 12 22Z"/>
+        </svg>
+        <span class="bell-dot" aria-hidden="true"></span>
+      </button>
+    </header>
+    <p id="bellHint" class="bell-hint" hidden>Apasă pe clopoțel ca să primești notificări cu 30 de minute înainte de programare.</p>
+
+    <section class="monthbar" aria-label="Alege luna">
+      <button id="prevBtn" class="nav" type="button" aria-label="Luna anterioară">‹</button>
+      <div class="month-center">
+        <h2 id="monthLabel">—</h2>
+        <button id="todayBtn" class="linkish" type="button">Azi</button>
+      </div>
+      <button id="nextBtn" class="nav" type="button" aria-label="Luna următoare">›</button>
+    </section>
+
+    <div class="cal-scroll">
+      <div class="cal-inner">
+        <div class="weekdays" aria-hidden="true">
+          <span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span><span>Du</span>
+        </div>
+
+        <div id="grid" class="grid" role="grid" aria-label="Calendar"></div>
+      </div>
+    </div>
+
+    <p class="foot-note">Apasă pe o zi ca să vezi sau să adaugi programări.</p>
+  </div>
+
+  <!-- Panoul zilei -->
+  <div id="overlay" class="overlay" hidden>
+    <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow" id="sheetDayName">—</p>
+          <h2 id="sheetTitle">—</h2>
+        </div>
+        <button id="closeBtn" class="close" type="button" aria-label="Închide">×</button>
+      </div>
+
+      <ul id="dayList" class="day-list"></ul>
+      <p id="emptyDay" class="empty-day" hidden>Nu ai nicio programare în această zi.</p>
+
+      <div class="add-row">
+        <button id="addBtn" class="add-btn" type="button" aria-label="Adaugă programare">
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="add-label">Adaugă programare</span>
+        </button>
+      </div>
+
+      <form id="form" class="form" hidden novalidate>
+        <div class="field">
+          <label for="timeSelect">Ora</label>
+          <div class="select-wrap">
+            <select id="timeSelect" required></select>
+            <svg class="select-arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="field">
+          <label for="nameInput">Nume și prenume</label>
+          <input id="nameInput" type="text" autocomplete="off" placeholder="Ex: Maria Popescu" maxlength="60" required>
+        </div>
+        <p id="formError" class="form-error" hidden></p>
+        <div class="form-actions">
+          <button id="cancelBtn" class="btn ghost" type="button">Anulează</button>
+          <button class="btn primary" type="submit">Salvează</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
